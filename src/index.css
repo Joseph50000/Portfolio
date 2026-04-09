@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+
+    /* Portfolio custom tokens — Neural Architect */
+    --portfolio-bg: 0 0% 5.5%;
+    --portfolio-surface: 0 0% 7.3%;
+    --portfolio-surface-hover: 0 0% 11%;
+    --portfolio-text: 340 20% 97%;
+    --portfolio-muted: 280 5% 67%;
+    --portfolio-border: 270 2% 28%;
+    --portfolio-accent: 291 92% 74%;
+    --portfolio-accent2: 183 100% 81%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    /* Ajustement de la barre de défilement */
+    scrollbar-width: initial; /* Rendre visible sur Firefox */
+    -ms-overflow-style: none; /* Masquer sur IE/Edge */
+  }
+
+  /* Masquer la barre de défilement pour Chrome, Safari and Opera */
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .nav-link-active {
+    @apply text-[#f382ff] border-b-2 border-[#f382ff] pb-1;
+  }
+}
+
+.circuit-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23f382ff' stroke-width='0.5' stroke-opacity='0.06'%3E%3Cpath d='M50 0H2a2 2 0 0 0-2 2v7c0 1.1.9 2 2 2h48a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM71 0H52v2h19v5h2V2a2 2 0 0 0-2-2zM71 20H52v2h19v5h2v-5a2 2 0 0 0-2-2zM71 40H52v2h19v5h2v-5a2 2 0 0 0-2-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes neural-pulse {
+  0%, 100% { filter: brightness(1) contrast(1.1); }
+  50% { filter: brightness(1.6) contrast(2.2) saturate(1.4); }
+}
+
+.neural-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(to bottom, transparent, rgba(243, 130, 255, 0.4), transparent);
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.neural-pulse-effect:hover {
+  animation: neural-pulse 4s ease-in-out infinite;
+}
+
+.glass-card {
+  background: rgba(38, 37, 40, 0.4);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(243, 130, 255, 0.4);
+}

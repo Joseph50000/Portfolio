@@ -2,33 +2,26 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
-    title: "Système intelligent de gestion des plaintes",
-    color: "text-[#f382ff]",
-    problem: "Volume massif de requêtes clients traitées manuellement avec des délais de réponse longs.",
-    solution: "Système de classification automatique par NLP et génération de réponses assistée par IA.",
-    result: "Réduction de 70% du temps de traitement initial et amélioration de la satisfaction client.",
-    tech: ["Python", "NLP", "React", "Node.js"],
-    side: "left",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBIwF5o8GgWiXMm7jA5PrJNQadIUJB-q1BNtDvzzCOyNIfxR8U6YMltPbykcO5AZcpXECvLFqxRtux54_ntK2aLU_KrCvALW5fTVmH0qTLc_-FII4OpJm1zjaWaRunyDXzl18yVAP8frMJGpzY5DBVy_Q1MdUOPC2x2bXeI7ARZx0W9UZ1p4gC7_AgH5OKespRQ5uvXhIsSstRNVWXTeXdWawHJCCEB0i0V_zFQvHLZxWyUoVk18ja53lUovheQn7JrW-P7Wk8d-do",
-  },
-  {
-    title: "Analyse des risques — IMF",
-    color: "text-[#af88ff]",
-    problem: "Difficulté à évaluer la solvabilité des emprunteurs dans les zones à faible documentation.",
-    solution: "Modèle prédictif basé sur des données alternatives et scoring comportemental via ML.",
-    result: "Diminution du taux de défaut de 15% et accélération du processus de crédit.",
-    tech: ["Python", "Pandas", "Laravel", "MySQL"],
-    side: "right",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuABtvJCk_Rz9Gs4It-q6YWX0rVEwdwsTKYBnKMEZf5bAMhfK_YFdDkulUs8S6uYqbt_qzx6s7qG0PNVczOMjw6ZjsCw4Dj8oP5GmWNVDjdp7FYLCK-4D1MhwAOfAQQlRO8AC7fZJpuV6nww7kl1_1rlMJWkLEVLEFv68baoAQbnKl_fLyjIik8qDnn5-lhWVreHszJkzrzgElaGSr3x7td_PEWNjkv9PkgOFioAYEsShldwccX1zG6U9bEeCW1wbJ6MmqGmvkhiGW4",
-  },
-  {
-    title: "Dashboard intelligent",
+    title: "Analyse intelligente de données",
     color: "text-[#a1faff]",
-    problem: "Manque de visibilité sur les performances métier en temps réel.",
-    solution: "Dashboard avec indicateurs clés et capacité d'analyse avancée des données.",
-    result: "Meilleure compréhension des données et décisions 3× plus rapides.",
-    tech: ["React", "Python", "PostgreSQL", "API IA"],
+    problem: "Les entreprises disposent de données mais peinent à en tirer des informations utiles.",
+    solution: "Développement d’un outil capable d’analyser automatiquement des fichiers de données et de générer des insights exploitables grâce à l’intelligence artificielle.",
+    result: "Amélioration de la prise de décision grâce à une meilleure compréhension des données.",
+    tech: ["React", "Python (Pandas)", "API IA"],
     side: "left",
+    image: "/projects/datalens_analysis.png",
+    link: "https://data-lens-lilac.vercel.app/",
+  },
+  {
+    title: "Assistant IA pour support métier",
+    color: "text-[#af88ff]",
+    problem: "Les équipes passent trop de temps à répondre aux mêmes questions.",
+    solution: "Développement d’un assistant intelligent capable de répondre automatiquement en s’appuyant sur une base de connaissances interne.",
+    result: "Réduction du temps de traitement et amélioration de la productivité.",
+    tech: ["React", "Python", "API IA"],
+    side: "right",
+    image: "/projects/bizbot_chat.png",
+    link: "https://bizbot-chatai.vercel.app/",
   },
 ];
 
@@ -36,8 +29,7 @@ function ProjectVisual({ color, image }) {
   if (image) {
     return (
       <div className="glass-card rounded-xl border border-[#48474a]/20 aspect-video relative overflow-hidden flex items-center justify-center group">
-        <img alt="Project preview" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" src={image} />
-        <div className="absolute inset-0 bg-gradient-to-tl from-[#0e0e10]/80 via-transparent to-transparent" />
+        <img alt="Project preview" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={image} />
       </div>
     );
   }
@@ -73,10 +65,37 @@ function ProjectContent({ p }) {
           <p className="text-sm font-bold text-[#f9f5f8]">{p.result}</p>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2">
-        {p.tech.map((t) => (
-          <span key={t} className="px-3 py-1 bg-[#262528] rounded text-xs text-[#f9f5f8] border-l-2 border-[#af88ff]">{t}</span>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {p.tech.map((t) => (
+            <span key={t} className="px-3 py-1 bg-[#262528] rounded text-xs text-[#f9f5f8] border-l-2 border-[#af88ff]">{t}</span>
+          ))}
+        </div>
+        {p.link && (
+          <a
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-bold text-[#f9f5f8] hover:text-[#a1faff] transition-colors group"
+          >
+            Voir le projet
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        )}
       </div>
     </>
   );

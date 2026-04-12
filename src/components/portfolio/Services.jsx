@@ -31,14 +31,14 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-28 px-6">
+    <section id="services" className="py-16 md:py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16"
+          className="mb-10 md:mb-16"
         >
           <span className="text-xs tracking-widest uppercase text-portfolio-accent font-medium">Services</span>
           <h2 className="text-3xl md:text-5xl font-bold text-portfolio-text mt-3">

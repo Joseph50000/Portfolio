@@ -10,8 +10,8 @@ const steps = [
 
 export default function Methodology() {
   return (
-    <section id="methode" className="py-20 md:py-32 px-4 md:px-8 overflow-hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+    <section id="methode" className="py-12 md:py-32 px-4 md:px-8 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start">
         <motion.div
           initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
           className="lg:col-span-5"

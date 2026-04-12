@@ -10,11 +10,11 @@ const categories = [
 
 export default function Stack() {
   return (
-    <section id="stack" className="py-20 md:py-32 px-4 md:px-8 bg-[#000000]">
+    <section id="stack" className="py-12 md:py-32 px-4 md:px-8 bg-[#000000]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
         >
           <span className="text-xs tracking-[0.2em] uppercase text-[#f382ff] font-headline">Stack Technique</span>
           <h2 className="text-4xl md:text-5xl font-headline font-bold text-[#f9f5f8] mt-2">

@@ -47,11 +47,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 px-6 bg-portfolio-surface">
+    <section id="contact" className="py-16 md:py-28 px-6 bg-portfolio-surface">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
           <span className="text-xs tracking-widest uppercase text-portfolio-accent font-medium">Contact</span>
           <h2 className="text-3xl md:text-5xl font-bold text-portfolio-text mt-3">Discutons de votre projet</h2>
@@ -60,7 +60,7 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {/* Form */}
           <motion.form
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}

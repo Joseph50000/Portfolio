@@ -9,8 +9,8 @@ const values = [
 
 export default function About() {
   return (
-    <section id="apropos" className="py-20 md:py-32 px-4 md:px-8 bg-[#1f1f22] relative">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch gap-16">
+    <section id="apropos" className="py-12 md:py-32 px-4 md:px-8 bg-[#1f1f22] relative">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch gap-10 md:gap-16">
         {/* Left: Image container matches text height */}
         <motion.div
           initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}

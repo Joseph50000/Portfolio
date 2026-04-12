@@ -103,11 +103,11 @@ function ProjectContent({ p }) {
 
 export default function Projects() {
   return (
-    <section id="projets" className="py-20 md:py-32 px-4 md:px-8">
+    <section id="projets" className="py-12 md:py-32 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-          className="mb-20"
+          className="mb-12 md:mb-20"
         >
           <span className="text-xs tracking-[0.2em] uppercase text-[#a1faff] font-headline">Archive</span>
           <h2 className="text-4xl md:text-5xl font-headline font-bold text-[#f9f5f8] mt-2">
@@ -115,7 +115,7 @@ export default function Projects() {
           </h2>
         </motion.div>
 
-        <div className="space-y-24">
+        <div className="space-y-16 md:space-y-24">
           {projects.map((p, i) => (
             <motion.div
               key={p.title}

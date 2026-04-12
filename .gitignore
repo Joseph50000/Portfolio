@@ -34,3 +34,6 @@ yarn-error.log*
 
 # Project specific
 -If-Not-Exists
+
+.vercel
+.env*.local

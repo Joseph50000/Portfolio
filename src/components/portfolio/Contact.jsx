@@ -21,6 +21,15 @@ export default function Contact() {
 
       if (response.ok) {
         setStatus("success");
+        
+        // WhatsApp Redirection
+        const phoneNumber = "2290141216585";
+        const message = `Bonjour Benoit, je m'appelle ${form.name}. Mon email est ${form.email}.\n\nVoici mon projet : ${form.message}`;
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        
+        // Open WhatsApp in a new tab
+        window.open(whatsappUrl, "_blank");
+
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 5000);
       } else {
@@ -96,8 +105,8 @@ export default function Contact() {
                 "Erreur, réessayez"
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-xl">send</span>
-                  Envoyer le message
+                  <Send className="w-4 h-4" />
+                  Envoyer et discuter sur WhatsApp
                 </>
               )}
             </button>

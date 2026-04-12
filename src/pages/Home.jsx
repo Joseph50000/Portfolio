@@ -26,7 +26,7 @@ export default function Home() {
             © 2026 Benoît HOUNYOVI — Full Stack Developer &amp; AI Engineer
           </p>
           <div className="flex gap-6">
-            <a href="mailto:hounyovibenoit@gmail.com" className="text-portfolio-muted hover:text-portfolio-accent transition-colors"><Mail className="w-5 h-5" /></a>
+            <a href="mailto:hounyovibenoit18@gmail.com" className="text-portfolio-muted hover:text-portfolio-accent transition-colors"><Mail className="w-5 h-5" /></a>
             <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-portfolio-muted hover:text-portfolio-accent transition-colors"><Github className="w-5 h-5" /></a>
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-portfolio-muted hover:text-portfolio-accent transition-colors"><Linkedin className="w-5 h-5" /></a>
           </div>

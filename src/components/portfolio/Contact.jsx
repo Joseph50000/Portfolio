@@ -13,23 +13,29 @@ export default function Contact() {
     setStatus("loading");
 
     try {
+      // 1. Envoi au mail (Formspree)
       const response = await fetch("https://formspree.io/f/mjgpzzrz", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
 
+      // 2. Notification Telegram (Invisible pour l'utilisateur)
+      const telegramToken = "8684494647:AAF3GPm-IAoCf8jTMp3WDxVJ47j66p2NmZY";
+      const chatId = "7511381291";
+      const text = `🚀 Nouveau message Portfolio\n\nNom: ${form.name}\nEmail: ${form.email}\nMessage: ${form.message}`;
+      
+      await fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: text,
+        }),
+      });
+
       if (response.ok) {
         setStatus("success");
-        
-        // WhatsApp Redirection
-        const phoneNumber = "2290141216585";
-        const message = `Bonjour Benoit, je m'appelle ${form.name}. Mon email est ${form.email}.\n\nVoici mon projet : ${form.message}`;
-        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-        
-        // Open WhatsApp in a new tab
-        window.open(whatsappUrl, "_blank");
-
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 5000);
       } else {
@@ -106,10 +112,21 @@ export default function Contact() {
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  Envoyer et discuter sur WhatsApp
+                  Envoyer le message
                 </>
               )}
             </button>
+
+            {status === "success" && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-xl bg-green-600/10 border border-green-600/20 text-green-500 text-sm text-center"
+              >
+                Merci ! Votre message a bien été envoyé. <br />
+                Je reviens vers vous sous 24h à 72h.
+              </motion.div>
+            )}
           </motion.form>
 
           {/* Info panel */}
@@ -130,9 +147,9 @@ export default function Contact() {
             </div>
 
             <div className="space-y-3">
-              <a href="mailto:hounyovibenoit@gmail.com" className="flex items-center gap-4 p-4 rounded-xl border border-portfolio-border bg-portfolio-bg hover:border-portfolio-accent/40 transition-all group shadow-sm">
+              <a href="mailto:hounyovibenoit18@gmail.com" className="flex items-center gap-4 p-4 rounded-xl border border-portfolio-border bg-portfolio-bg hover:border-portfolio-accent/40 transition-all group shadow-sm">
                 <Mail className="w-5 h-5 text-portfolio-accent" />
-                <span className="text-sm text-portfolio-text group-hover:text-portfolio-accent transition-colors font-headline">hounyovibenoit@gmail.com</span>
+                <span className="text-sm text-portfolio-text group-hover:text-portfolio-accent transition-colors font-headline">hounyovibenoit18@gmail.com</span>
               </a>
               <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 rounded-xl border border-portfolio-border bg-portfolio-bg hover:border-portfolio-accent/40 transition-all group shadow-sm">
                 <Github className="w-5 h-5 text-portfolio-accent" />

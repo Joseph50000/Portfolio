@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section id="home" className="circuit-bg relative min-h-screen flex items-center pt-16 md:pt-20 px-4 md:px-8 overflow-hidden">
+    <section id="home" className="circuit-bg relative min-h-screen flex items-start sm:items-center pt-24 sm:pt-16 md:pt-20 px-4 md:px-8 overflow-hidden">
       {/* Ambient glows */}
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-[#f382ff]/10 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-[#a1faff]/8 blur-[100px] pointer-events-none" />
